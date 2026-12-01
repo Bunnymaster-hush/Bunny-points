@@ -1,0 +1,20 @@
+BUNNY POINTS - guia de instalacion (todo gratis, unos 15 minutos)
+
+1. Crea una cuenta en https://supabase.com y un proyecto nuevo (guarda la contrasena de la base de datos).
+2. En Supabase abre SQL Editor, pega el contenido de schema.sql y pulsa Run.
+3. En Authentication > Providers > Email, desactiva "Confirm email" (mas facil para empezar).
+4. (Ya hecho: la URL y la clave publica ya estan puestas en index.html.)
+   Abre index.html con un editor de texto y reemplaza las dos lineas al inicio del script:
+   SB_URL="..." y SB_KEY="...". Esa clave es publica por diseno; NUNCA uses la service_role.
+5. Sube TODOS los archivos de esta carpeta a un repositorio nuevo de GitHub, y en
+   Settings > Pages activa "Deploy from a branch" (main, carpeta raiz). Tu direccion sera
+   https://TU_USUARIO.github.io/NOMBRE_DEL_REPO/  (Netlify Drop tambien sirve: arrastra la carpeta).
+6. Abre esa direccion, pulsa "Crear cuenta" y registrate TU primero. Despues, en SQL Editor ejecuta:
+      insert into app_owner select id from auth.users where email = 'TU_CORREO';
+   Eso te hace propietario. Que tu novia abra el enlace, cree su cuenta y elija nombre y emoji.
+7. Cuando ambos tengan cuenta, en Authentication > Sign In / Providers desactiva
+   "Allow new users to sign up" para que nadie mas pueda registrarse.
+8. Instalar como app:
+   Android (Chrome): menu de tres puntos > "Instalar aplicacion" o "Agregar a pantalla principal".
+   iPhone (Safari, no Chrome): boton Compartir > "Agregar a inicio".
+Avisos: sin notificaciones con la app cerrada. Los datos se actualizan cada 8 segundos con la app abierta.
