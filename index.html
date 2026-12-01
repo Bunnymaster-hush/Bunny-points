@@ -60,6 +60,7 @@ function setup(app){var n=h("input",{placeholder:"nombre de la mascota",maxlengt
  ES.forEach(function(x){g.appendChild(h("button",{class:"g",style:"flex:0 0 22%",text:x,on:{click:function(){e.value=x}}}))});
  app.appendChild(h("div",{class:"card"},[h("h2",{text:"Elige tu nombre y tu animal"}),n,g,h("div",{class:"sm",text:"O escribe cualquier emoji en el campo."}),e,h("button",{style:"width:100%;margin-top:8px",text:"Guardar",on:{click:function(){saveProf(n.value,e.value)}}})]))}
 function draw(){var app=$("app");if(!S.r1)return;app.innerHTML="";
+ if(!S.ok){app.appendChild(h("div",{class:"card"},[h("div",{text:S.err||"Cargando…"}),h("button",{class:"g",style:"width:100%;margin-top:8px",text:"Reintentar",on:{click:function(){load().catch(function(e){S.err="No se pudo cargar: "+(e&&e.message||"error");draw()})}}}),h("button",{class:"g",style:"width:100%;margin-top:8px",text:"Cerrar sesión",on:{click:function(){sb.auth.signOut().then(function(){location.reload()})}}})]));return}
  if(S.noOwner){app.appendChild(h("div",{class:"card",text:"Falta registrar al propietario. Sigue el paso 6 del archivo LEEME.txt."}));return}
  if(!S.owner&&(!S.prof||S.edit)){setup(app);if(S.err)app.appendChild(h("div",{class:"err",text:S.err}));return}
  var pet=S.owner?S.pet:S.prof;
@@ -99,14 +100,14 @@ function load(){return Promise.all([sb.from("app_owner").select("user_id"),sb.fr
  var d=r[1].data[0];if(d&&d.data&&d.data.rewards)S.st=d.data;else if(S.owner){S.st=emptySt();sb.from("state").upsert({id:1,data:S.st}).then(function(){})}
  S.prof=null;S.pet=null;S.petId=null;r[2].data.forEach(function(x){if(x.user_id===S.me)S.prof=x;else if(S.owner&&!S.pet){S.pet=x;S.petId=x.user_id}});
  S.reqs=[];r[3].data.forEach(function(x){if(S.owner?x.user_id!==S.me:x.user_id===S.me)S.reqs=x.list||[]});
- S.r1=true;S.err="";noteChanges();soft()})}
+ S.ok=true;S.r1=true;S.err="";noteChanges();soft()})}
 function authScreen(){var app=$("app"),up=false,em=h("input",{type:"email",placeholder:"correo",autocomplete:"username"}),pw=h("input",{type:"password",placeholder:"contraseña (6 o más caracteres)",autocomplete:"current-password"}),er=h("div",{class:"err"}),go=h("button",{style:"width:100%",text:"Entrar"}),sw=h("button",{class:"g",style:"width:100%;margin-top:8px",text:"Crear cuenta"});
  go.addEventListener("click",function(){er.textContent="";var c={email:em.value.trim(),password:pw.value};(up?sb.auth.signUp(c):sb.auth.signInWithPassword(c)).then(function(r){if(r.error)throw r.error;if(!r.data.session){er.textContent="Revisa tu correo para confirmar la cuenta.";return}location.reload()}).catch(function(e){er.textContent=/Invalid login/i.test(e.message)?"Correo o contraseña incorrectos":e.message})});
  sw.addEventListener("click",function(){up=!up;go.textContent=up?"Crear cuenta":"Entrar";sw.textContent=up?"Ya tengo cuenta":"Crear cuenta"});
  app.innerHTML="";app.appendChild(h("div",{class:"card"},[h("h2",{text:"🐰 Bunny Points"}),em,pw,er,go,sw]))}
 (function(){if(SB_URL.indexOf("PEGA_AQUI")===0){$("app").innerHTML="<div class='card'>Falta configurar la URL y la clave de Supabase en index.html (paso 4 del LEEME).</div>";return}
  sb.auth.getSession().then(function(r){if(!r.data.session)return authScreen();S.me=r.data.session.user.id;
-  load().catch(function(e){S.r1=true;S.err="Sin conexión";draw()});
+  load().catch(function(e){S.r1=true;S.err="No se pudo cargar: "+(e&&e.message||"error");draw()});
   setInterval(function(){if(!document.hidden)load().catch(function(){})},8000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden)load().catch(function(){})})})})();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
