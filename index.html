@@ -97,7 +97,7 @@ function equivSec(app,own){var es=(S.st.equiv||[]).filter(function(e){return !e.
  if(own)sec.appendChild(editRows("equiv",es,{t:"text",n:"pts",neg:true}));else es.forEach(function(e){var row=h("div",{class:"row",style:"align-items:center"},[h("div",{style:"flex:2;text-align:left",text:e.text}),h("div",{class:"sm",text:(e.pts>0?"+":"")+e.pts+" pts"})]);if(own)row.appendChild(h("button",{class:"g",text:"Quitar",on:{click:function(){saveSt(function(n){n.equiv=n.equiv.filter(function(x){return x.id!==e.id})})}}}));sec.appendChild(row)});
  if(own){var a=h("input",{placeholder:"acción, p. ej. tomar un vaso de agua",maxlength:"60"}),c=h("input",{type:"number",inputmode:"numeric",placeholder:"puntos (puede ser negativo)"});sec.appendChild(a);sec.appendChild(c);sec.appendChild(h("button",{style:"width:100%",text:"Agregar",on:{click:function(){var v=parseInt(c.value,10);if(!a.value.trim()||isNaN(v))return;saveSt(function(n){n.equiv.push({id:String(Date.now()),text:a.value.trim(),pts:v})})}}}))}
  app.appendChild(sec)}
-var FN="bright-function";
+var FN="quick-worker";
 function ping(m){if(!m){if(Date.now()-(S.lp||0)<60000)return;S.lp=Date.now();m=["🔄 Cambios","Se actualizaron las recompensas o tareas"]}
  try{sb.functions.invoke(FN,{body:{title:m[0],body:m[1]}}).then(function(r){if(r&&r.error)console.warn("aviso:",r.error)}).catch(function(){})}catch(e){}}
 function setReqs(list,msg){if(S.preview)return;sb.from("requests").upsert({user_id:S.me,list:list}).then(function(r){if(r.error)throw r.error;S.reqs=list;draw();if(msg)ping(msg)}).catch(fail)}
